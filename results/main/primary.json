@@ -1,0 +1,51 @@
+{
+ "label": "actual local execution",
+ "source": "results/main/results.json",
+ "source_sha256": "41b2e7ff864a60f8fa5421f58cf7259b706a49a10a49c5141b68f70f24526b26",
+ "primary_attribute": "pointy",
+ "n_images": 42,
+ "n_positive": 10,
+ "expected_by_protocol": {
+  "n_images": 60,
+  "n_positive": 30
+ },
+ "mean_f_over_10_repeats": {
+  "WI": 0.3527666451195863,
+  "MT": 0.3817776341305753,
+  "RE": 0.3520615169144581,
+  "CE": 0.4003296703296703
+ },
+ "mean_recall_over_10_repeats": {
+  "WI": 0.24,
+  "MT": 0.2899999999999999,
+  "RE": 0.24999999999999994,
+  "CE": 0.26999999999999996
+ },
+ "ce_minus_mt": 0.018552036199095012,
+ "ce_minus_wi": 0.04756302521008404,
+ "mt_minus_wi": 0.02901098901098903,
+ "target": {
+  "abs_ce_minus_mt_max": 0.05,
+  "ce_minus_wi_min": 0.1
+ },
+ "target_met": {
+  "abs_ce_minus_mt": true,
+  "ce_minus_wi": false
+ },
+ "discordant_images_mt_vs_ce_repeat_averaged": 2,
+ "discordant_per_repeat": [
+  1,
+  1,
+  4,
+  0,
+  2,
+  1,
+  2,
+  4,
+  2,
+  1
+ ],
+ "discordant_floor": 8,
+ "outcome": "inconclusive for mechanism: 2 discordant images, under the floor of 8; CE minus WI is under the 0.10 target",
+ "bootstrap_interval": "unrun here; the protocol assigns it to the separate validator"
+}

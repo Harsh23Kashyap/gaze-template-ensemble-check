@@ -1,0 +1,207 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "On pointy (42 shoe images, 10 positive), mean F over 10 repeats of 5-fold cross-validation was 0.400 for the whole-image cluster ensemble (CE) and 0.382 for MULTIPLE TEMPLATES (MT).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/main/primary.json#/n_images",
+    "results/main/primary.json#/n_positive",
+    "results/main/primary.json#/mean_f_over_10_repeats/CE",
+    "results/main/primary.json#/mean_f_over_10_repeats/MT"
+   ],
+   "display_values": [
+    "42",
+    "10",
+    "10",
+    "5",
+    "0.400",
+    "0.382"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "CE minus MT was 0.019, inside the 0.05 tie margin, with a paired bootstrap 95% interval of -0.018 to 0.083 over 2,000 resamples.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/main/primary.json#/ce_minus_mt",
+    "results/main-validation.json#/recomputed/bootstrap/intervals_95/ce_minus_mt",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "0.019",
+    "0.05",
+    "95%",
+    "-0.018",
+    "0.083",
+    "2,000"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "CE minus WHOLE IMAGE (WI) was 0.048, under the 0.10 target, with an interval of -0.001 to 0.126.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/main/primary.json#/ce_minus_wi",
+    "results/main-validation.json#/recomputed/bootstrap/intervals_95/ce_minus_wi"
+   ],
+   "display_values": [
+    "0.048",
+    "0.10",
+    "-0.001",
+    "0.126"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "MT and CE disagreed on 2 of 42 images after averaging over repeats (1 under a strict majority rule), under the pre-registered floor of 8, so the outcome is inconclusive for mechanism.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/main/primary.json#/discordant_images_mt_vs_ce_repeat_averaged",
+    "results/main-validation.json#/recomputed/discordant_repeat_averaged_strict_majority",
+    "results/main/primary.json#/discordant_floor"
+   ],
+   "display_values": [
+    "2",
+    "42",
+    "1",
+    "8"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "On pointy, WI scored 0.353 and the random-template ensemble (RE) 0.352.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/main/primary.json#/mean_f_over_10_repeats/WI",
+    "results/main/primary.json#/mean_f_over_10_repeats/RE"
+   ],
+   "display_values": [
+    "0.353",
+    "0.352"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "Pointy recall was 0.24 for WI, 0.27 for CE and 0.29 for MT.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/main/primary.json#/mean_recall_over_10_repeats"
+   ],
+   "display_values": [
+    "0.24",
+    "0.27",
+    "0.29"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "MT was above WI on pointy by 0.029, below the minimum detectable effect of about 0.21 F.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/main/primary.json#/mt_minus_wi",
+    "PROTOCOL.md",
+    "results/power-check.json"
+   ],
+   "display_values": [
+    "0.029",
+    "0.21"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "The paper reports pointy F of 0.17 for WI and 0.46 for MT on its pooled test set, and MT above WI on 3 of 5 shoe attributes.",
+   "label": "paper report",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "GAP.md"
+   ],
+   "display_values": [
+    "0.17",
+    "0.46",
+    "3",
+    "5"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "On the other 4 shoe attributes WI scored higher than MT: feminine 0.834 vs 0.767 (45 images), formal 0.831 vs 0.751 (51), open 0.729 vs 0.605 (51), sporty 0.832 vs 0.793 (57).",
+   "label": "actual local execution",
+   "evidence": [
+    "results/main/results.json#/attributes/feminine/WI/f",
+    "results/main/results.json#/attributes/feminine/MT/f",
+    "results/main/results.json#/attributes/formal",
+    "results/main/results.json#/attributes/open",
+    "results/main/results.json#/attributes/sporty"
+   ],
+   "display_values": [
+    "4",
+    "0.834",
+    "0.767",
+    "45",
+    "0.831",
+    "0.751",
+    "51",
+    "0.729",
+    "0.605",
+    "0.793",
+    "0.832",
+    "57"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "We read this as a difference in setup (held-out cross-validation inside the 300 gaze images, near-balanced classes, HOG without GIST), not as a test of the paper's result.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md",
+    "PROTOCOL.md"
+   ],
+   "display_values": [
+    "300"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "A separate validator recomputed labels from 2,536 raw answer files and passed 95 of 95 checks; 6 of 6 planted corruptions were rejected.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/main-validation.json#/passed",
+    "results/main-validation.json#/raw_inputs",
+    "results/main-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "2,536",
+    "95",
+    "95",
+    "6",
+    "6"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "A clean rerun in the same locked environment gave identical predictions for all 4 arms and 5 attributes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/predictions_identical",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "4",
+    "5"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "The protocol expected about 60 pointy images with 30 positive.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/main/primary.json#/expected_by_protocol"
+   ],
+   "display_values": [
+    "60",
+    "30"
+   ]
+  }
+ ]
+}

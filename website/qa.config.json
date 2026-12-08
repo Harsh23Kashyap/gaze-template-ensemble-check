@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["gaze-templates-bench"],
+  "steps": [
+    {"name": "filter to split images", "actions": [{"select": ["#filter", "split"]}], "expect": [{"text": ["#list-count", "^2 of 42 images$"]}]},
+    {"name": "select a case", "actions": [{"click": "[data-case=womens_high_heels_385]"}], "expect": [{"text": ["#case-title", "womens high heels 385"]}]},
+    {"name": "compare WI with MT", "actions": [{"select": ["#arm-a", "WI"]}, {"select": ["#arm-b", "MT"]}], "expect": [{"text": ["#compare-result", "Whole image said pointy in 4 of 10"]}]},
+    {"name": "open methods", "actions": [{"click": "details:nth-of-type(2) summary"}], "expect": [{"visible": "details[open] p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "colorSchemes": ["dark"],
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "minTabStops": 8
+}

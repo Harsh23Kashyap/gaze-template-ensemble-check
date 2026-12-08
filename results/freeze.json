@@ -1,0 +1,16 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-05T21:20:10+0530",
+ "files": {
+  "PROTOCOL.md": "36546b2590329ac1fe1ab8215eb5e9c2416a9312799c169a7afbbbf6932737c5",
+  "environment/pyproject.toml": "d44fbb7ed635a2646ddf7228e5de7bc0237e15b373d9375891c29c5e810428e3",
+  "environment/uv.lock": "b0a4885c36a90ff01ea1f48340bbdecf9d5f4eb00c6f4f351f9cc149cf665a33",
+  "private/data/zip_index.json": "e032cf30cc5bee0248faab4b9aab21c5381923fbd412edeedfa387372150ca9e",
+  "scripts/fetch_members.py": "5b92044f028a7820055db8f921207781bb15a4e8ecb5983d33bf8430e6eedc07",
+  "scripts/power_check.py": "4cbc39c6a0324ebfe2a5d2634a35d1ecdf62221f166aec0cab53760921849ecf",
+  "scripts/remote_zip.py": "f1f27f9f848b8453dc7b91e9c76db04968d9e820c3e9a54c6d63389215d842e7",
+  "src/gaze_attr.py": "ec546a22ed4eb6db92d2af1e1a153cbde2ebf83a82c97ab293495f2fe56bb38d",
+  "src/run_experiment.py": "00f4b284fc1c4cf70b845fcb0ce3ac14daf93f2e13239a0054853bd0ba8b5ac6",
+  "tests/test_gaze_attr.py": "7aaeeef841c45daee79bfa88d6d1855c53fb9ede734269fa6b671349b98d14af"
+ }
+}

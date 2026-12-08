@@ -1,0 +1,28 @@
+{
+ "pointy_large_gap_one_attribute": {
+  "inputs": {
+   "n_pos": 30,
+   "n_neg": 30,
+   "rec_a": 0.7,
+   "fpr_a": 0.3,
+   "rec_b": 0.35,
+   "fpr_b": 0.3
+  },
+  "mean_gap": 0.277,
+  "sd_gap": 0.106,
+  "gap_over_sd": 2.6
+ },
+ "shoe_average_small_gap_five_attributes": {
+  "inputs": {
+   "n_pos": 150,
+   "n_neg": 150,
+   "rec_a": 0.7,
+   "fpr_a": 0.3,
+   "rec_b": 0.63,
+   "fpr_b": 0.3
+  },
+  "mean_gap": 0.046,
+  "sd_gap": 0.041,
+  "gap_over_sd": 1.15
+ }
+}

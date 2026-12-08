@@ -1,0 +1,21 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- python3 ./scripts/stage9_driver.py main",
+ "inner_commands": [
+  "scripts/fetch_members.py shoes_faces_data/<1..14>/ (14 calls)",
+  "environment/.venv/bin/python src/run_experiment.py --name main"
+ ],
+ "started": "2026-12-05T21:22:08+0530",
+ "runner_started": "2026-12-05T22:16:39+0530",
+ "finished": "2026-12-05T22:42:46+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/main/results.json",
+  "results/main/primary.json",
+  "results/main/progress.jsonl",
+  "results/main/driver-progress.jsonl",
+  "results/main/receipts"
+ ],
+ "receipts": 15,
+ "note": "the driver waited for the shared heavy lock; the first fetch finished at 21:26:32 after 12.8 s"
+}

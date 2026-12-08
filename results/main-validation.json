@@ -1,0 +1,579 @@
+{
+ "label": "separately implemented local validation",
+ "validator": "validate/validate_main.py",
+ "inputs": {
+  "results/main/results.json": "41b2e7ff864a60f8fa5421f58cf7259b706a49a10a49c5141b68f70f24526b26",
+  "results/main/primary.json": "1c78b736c6a5eb50a3ddeecc7ff8b7e3f9eed22cc78bdbd661dbe72e675f518d",
+  "results/freeze.json": "277facc6641640042f9f3ef192d38ab1bb9fd29f00bf045d39172056812a718b"
+ },
+ "raw_inputs": {
+  "private/data/raw/*.mat": 2536
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "results.json sha256 equals primary.json source_sha256",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "raw .mat files present",
+   "ok": true,
+   "detail": "2536 of 2536"
+  },
+  {
+   "name": "freeze.json seal intact",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "attribute set equals the 5 shoe attributes",
+   "ok": true,
+   "detail": "['feminine', 'formal', 'open', 'pointy', 'sporty']"
+  },
+  {
+   "name": "feminine: image list equals raw non-tied images in sorted order",
+   "ok": true,
+   "detail": "45 vs 45"
+  },
+  {
+   "name": "feminine: no duplicate images",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "feminine: labels equal raw majority",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "feminine: n and n_pos recomputed",
+   "ok": true,
+   "detail": "n 45 vs 45, n_pos 30 vs 30"
+  },
+  {
+   "name": "feminine WI: 10 binary prediction vectors of length n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "feminine WI: stored F equals recomputed F per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "feminine WI: stored recall equals recomputed recall per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "feminine MT: 10 binary prediction vectors of length n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "feminine MT: stored F equals recomputed F per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "feminine MT: stored recall equals recomputed recall per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "feminine RE: 10 binary prediction vectors of length n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "feminine RE: stored F equals recomputed F per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "feminine RE: stored recall equals recomputed recall per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "feminine CE: 10 binary prediction vectors of length n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "feminine CE: stored F equals recomputed F per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "feminine CE: stored recall equals recomputed recall per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "formal: image list equals raw non-tied images in sorted order",
+   "ok": true,
+   "detail": "51 vs 51"
+  },
+  {
+   "name": "formal: no duplicate images",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "formal: labels equal raw majority",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "formal: n and n_pos recomputed",
+   "ok": true,
+   "detail": "n 51 vs 51, n_pos 20 vs 20"
+  },
+  {
+   "name": "formal WI: 10 binary prediction vectors of length n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "formal WI: stored F equals recomputed F per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "formal WI: stored recall equals recomputed recall per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "formal MT: 10 binary prediction vectors of length n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "formal MT: stored F equals recomputed F per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "formal MT: stored recall equals recomputed recall per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "formal RE: 10 binary prediction vectors of length n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "formal RE: stored F equals recomputed F per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "formal RE: stored recall equals recomputed recall per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "formal CE: 10 binary prediction vectors of length n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "formal CE: stored F equals recomputed F per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "formal CE: stored recall equals recomputed recall per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "open: image list equals raw non-tied images in sorted order",
+   "ok": true,
+   "detail": "51 vs 51"
+  },
+  {
+   "name": "open: no duplicate images",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "open: labels equal raw majority",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "open: n and n_pos recomputed",
+   "ok": true,
+   "detail": "n 51 vs 51, n_pos 25 vs 25"
+  },
+  {
+   "name": "open WI: 10 binary prediction vectors of length n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "open WI: stored F equals recomputed F per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "open WI: stored recall equals recomputed recall per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "open MT: 10 binary prediction vectors of length n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "open MT: stored F equals recomputed F per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "open MT: stored recall equals recomputed recall per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "open RE: 10 binary prediction vectors of length n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "open RE: stored F equals recomputed F per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "open RE: stored recall equals recomputed recall per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "open CE: 10 binary prediction vectors of length n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "open CE: stored F equals recomputed F per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "open CE: stored recall equals recomputed recall per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pointy: image list equals raw non-tied images in sorted order",
+   "ok": true,
+   "detail": "42 vs 42"
+  },
+  {
+   "name": "pointy: no duplicate images",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pointy: labels equal raw majority",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pointy: n and n_pos recomputed",
+   "ok": true,
+   "detail": "n 42 vs 42, n_pos 10 vs 10"
+  },
+  {
+   "name": "pointy WI: 10 binary prediction vectors of length n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pointy WI: stored F equals recomputed F per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pointy WI: stored recall equals recomputed recall per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pointy MT: 10 binary prediction vectors of length n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pointy MT: stored F equals recomputed F per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pointy MT: stored recall equals recomputed recall per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pointy RE: 10 binary prediction vectors of length n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pointy RE: stored F equals recomputed F per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pointy RE: stored recall equals recomputed recall per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pointy CE: 10 binary prediction vectors of length n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pointy CE: stored F equals recomputed F per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pointy CE: stored recall equals recomputed recall per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sporty: image list equals raw non-tied images in sorted order",
+   "ok": true,
+   "detail": "57 vs 57"
+  },
+  {
+   "name": "sporty: no duplicate images",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sporty: labels equal raw majority",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sporty: n and n_pos recomputed",
+   "ok": true,
+   "detail": "n 57 vs 57, n_pos 19 vs 19"
+  },
+  {
+   "name": "sporty WI: 10 binary prediction vectors of length n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sporty WI: stored F equals recomputed F per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sporty WI: stored recall equals recomputed recall per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sporty MT: 10 binary prediction vectors of length n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sporty MT: stored F equals recomputed F per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sporty MT: stored recall equals recomputed recall per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sporty RE: 10 binary prediction vectors of length n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sporty RE: stored F equals recomputed F per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sporty RE: stored recall equals recomputed recall per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sporty CE: 10 binary prediction vectors of length n",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sporty CE: stored F equals recomputed F per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sporty CE: stored recall equals recomputed recall per repeat",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary.json n and n_pos",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary.json mean F per arm",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary.json mean recall per arm",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary.json CE minus MT, CE minus WI, MT minus WI",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary.json discordant per repeat",
+   "ok": true,
+   "detail": "[1, 1, 4, 0, 2, 1, 2, 4, 2, 1]"
+  },
+  {
+   "name": "primary.json repeat-averaged discordant count (image positive when at least 5 of 10 repeats predict positive)",
+   "ok": true,
+   "detail": "2; strict rule gives 1"
+  },
+  {
+   "name": "feminine: seeds 229 to 238 give 5 disjoint stratified test folds covering every image",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "formal: seeds 229 to 238 give 5 disjoint stratified test folds covering every image",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "open: seeds 229 to 238 give 5 disjoint stratified test folds covering every image",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "pointy: seeds 229 to 238 give 5 disjoint stratified test folds covering every image",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "sporty: seeds 229 to 238 give 5 disjoint stratified test folds covering every image",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap the first two pointy image names",
+   "rejected": true
+  },
+  {
+   "name": "score change: CE F of repeat 1 plus 0.01",
+   "rejected": true
+  },
+  {
+   "name": "membership change: replace one pointy image name",
+   "rejected": true
+  },
+  {
+   "name": "membership change: drop one pointy image everywhere",
+   "rejected": true
+  },
+  {
+   "name": "label flip: first pointy label",
+   "rejected": true
+  },
+  {
+   "name": "prediction flip: MT repeat 1 image 1",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "pointy_n": 42,
+  "pointy_n_pos": 10,
+  "mean_f": {
+   "WI": 0.3527666451195863,
+   "MT": 0.3817776341305753,
+   "RE": 0.3520615169144581,
+   "CE": 0.4003296703296703
+  },
+  "mean_recall": {
+   "WI": 0.24,
+   "MT": 0.2899999999999999,
+   "RE": 0.24999999999999994,
+   "CE": 0.26999999999999996
+  },
+  "ce_minus_mt": 0.018552036199095012,
+  "ce_minus_wi": 0.04756302521008404,
+  "mt_minus_wi": 0.02901098901098903,
+  "discordant_per_repeat": [
+   1,
+   1,
+   4,
+   0,
+   2,
+   1,
+   2,
+   4,
+   2,
+   1
+  ],
+  "discordant_repeat_averaged_majority": 2,
+  "discordant_repeat_averaged_strict_majority": 1,
+  "discordant_rule_note": "PROTOCOL.md does not fix the threshold; at least 5 of 10 repeats positive gives the reported count, more than 5 of 10 gives the strict count",
+  "bootstrap": {
+   "definition": "soft F 2*sum(y*p)/(sum(y)+sum(p)) on per-image predictions averaged over 10 repeats; paired resampling of images, 2,000 resamples, numpy default_rng seed 229, percentile 2.5 and 97.5",
+   "point_soft_f": {
+    "WI": 0.35555555555555557,
+    "MT": 0.3815789473684211,
+    "RE": 0.34965034965034963,
+    "CE": 0.4029850746268657
+   },
+   "intervals_95": {
+    "ce_minus_mt": [
+     -0.017879687967414157,
+     0.08292490118577073
+    ],
+    "ce_minus_wi": [
+     -0.001492153443766344,
+     0.12609690407431384
+    ],
+    "mt_minus_ce": [
+     -0.08292490118577077,
+     0.017879687967414133
+    ]
+   }
+  },
+  "outcome": "inconclusive for mechanism: 2 discordant images, under the floor of 8",
+  "primary_endpoint": {
+   "ce_minus_mt": 0.018552036199095012,
+   "ce_minus_wi": 0.04756302521008404
+  }
+ },
+ "not_checked": "feature extraction, templates and SVM fitting (PROTOCOL.md, Validation scope)"
+}

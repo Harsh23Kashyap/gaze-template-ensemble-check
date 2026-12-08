@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Gaze templates and pointy shoes: mask or ensemble?</title>
+  <meta name="description" content="An independent held-out study of the MULTIPLE TEMPLATES method from Learning Attributes from Human Gaze, with a whole-image cluster ensemble control.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <p class="kicker">Independent study of Learning Attributes from Human Gaze (Murrugarra-Llerena and Kovashka, WACV)</p>
+  </header>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error" hidden>
+      <p>The saved results could not be loaded. Check the connection, then try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="first" aria-labelledby="question">
+        <div class="first-text">
+          <h1 id="question">Does the pointy gain come from where people looked, or from voting over clusters?</h1>
+          <p class="lede">The paper trains shoe attribute classifiers on image regions that people looked at while answering a yes or no question. Its MULTIPLE TEMPLATES method (MT) changes two things at once against a WHOLE IMAGE classifier (WI): a gaze mask, and an OR vote over classifiers trained on 5 clusters of positive images. We added a control that keeps the clusters and the vote but drops the mask: the whole-image cluster ensemble (CE).</p>
+          <h2 class="setting">The paper, on its pooled test set</h2>
+          <p data-claim="C8"></p>
+          <h2 class="setting">Our study, held-out inside the 300 gaze images</h2>
+          <p class="finding" data-claim="C1"></p>
+          <p data-claim="C2"></p>
+          <p data-claim="C5"></p>
+          <p><a class="action" href="#bench">Inspect a shoe image case by case</a></p>
+        </div>
+        <figure class="saved-case" aria-labelledby="saved-title">
+          <h2 id="saved-title" class="figure-title">One saved case: the image where MT and CE split most</h2>
+          <div id="saved-strip"></div>
+          <figcaption id="saved-caption"></figcaption>
+        </figure>
+      </section>
+
+      <section class="half" aria-labelledby="paper-h">
+        <h2 id="paper-h">The paper, on its pooled test set</h2>
+        <div class="two-col">
+          <div>
+            <h3>What it set out to do</h3>
+            <p>Learn visual attributes such as pointy, feminine or sporty from where people looked. Participants viewed shoe and face images on an eye tracker and answered whether each image had an attribute. The gaze recorded during the answer marks the region that mattered to them.</p>
+          </div>
+          <div>
+            <h3>The method in plain terms</h3>
+            <p>For each attribute, the gaze maps of the positive training images are pooled into a template: grid cells people looked at stay, the rest are masked out. MT first splits the positive images into 5 clusters, builds one template and one linear classifier per cluster, and calls an image positive if any of the 5 classifiers says yes. WI trains one classifier on the whole image. A random-template ensemble (RE) keeps the clusters but uses random cells of the same area.</p>
+          </div>
+        </div>
+        <h3>What it reported</h3>
+        <p data-claim="C8"></p>
+        <p>The weak point we tested: no arm in the paper keeps the 5-cluster vote and drops the gaze mask, so its table cannot say which of the two changes carries the pointy gain.</p>
+      </section>
+
+      <section class="half" aria-labelledby="ours-h">
+        <h2 id="ours-h">Our study, held-out inside the 300 gaze images</h2>
+        <h3>What we reproduced, and how close we came</h3>
+        <p>The paper's test set is not released, so we ran stratified 5-fold cross-validation inside the gaze images, repeated 10 times, with HOG features and no GIST. Labels are the majority of participants' yes or no answers.</p>
+        <p data-claim="C7"></p>
+        <p data-claim="C13"></p>
+        <h3>The extension: the whole-image cluster ensemble on pointy</h3>
+        <p data-claim="C1"></p>
+        <p data-claim="C2"></p>
+        <p data-claim="C3"></p>
+        <p data-claim="C4"></p>
+        <p data-claim="C6"></p>
+        <figure class="chart" aria-labelledby="chart-title">
+          <h4 id="chart-title" class="figure-title">Pointy F per cross-validation repeat, held-out inside the gaze images</h4>
+          <div class="scroll-region" role="region" aria-label="Dot chart of pointy F per repeat" tabindex="0" id="chart"></div>
+          <figcaption>Each dot is one repeat of 5-fold cross-validation; the tall tick is the mean over the repeats. Same 42 images, same splits for every method.</figcaption>
+        </figure>
+        <h3>Other shoe attributes, same held-out setting</h3>
+        <p data-claim="C9"></p>
+        <p data-claim="C10"></p>
+        <h3>Checks on our numbers</h3>
+        <p data-claim="C11"></p>
+        <p data-claim="C12"></p>
+      </section>
+
+      <section id="bench" class="bench" aria-labelledby="bench-h" tabindex="-1">
+        <h2 id="bench-h">Case bench: pointy votes per image, held-out inside the gaze images</h2>
+        <p>Pick a shoe image, read how often each method said pointy over the 10 repeats, compare two methods and export the case. Images themselves are not shown: the gaze data has no license.</p>
+        <div class="bench-grid">
+          <div class="bench-list">
+            <label for="filter">Show</label>
+            <select id="filter">
+              <option value="all">All images</option>
+              <option value="pos">Majority said pointy</option>
+              <option value="neg">Majority said not pointy</option>
+              <option value="split">MT and CE disagree after averaging</option>
+            </select>
+            <p id="list-count" class="muted" aria-live="polite"></p>
+            <ul id="case-list" class="case-list"></ul>
+          </div>
+          <div class="bench-detail">
+            <h3 id="case-title"></h3>
+            <div id="case-strip"></div>
+            <div class="controls">
+              <button id="play" type="button">Step through repeats</button>
+              <button id="pause" type="button">Pause</button>
+              <button id="reset" type="button">Show all repeats</button>
+              <span id="playstate" class="muted" aria-live="polite">paused</span>
+            </div>
+            <div class="compare">
+              <label for="arm-a">Compare</label>
+              <select id="arm-a"></select>
+              <label for="arm-b">with</label>
+              <select id="arm-b"></select>
+            </div>
+            <p id="compare-result" class="compare-result" aria-live="polite"></p>
+            <button id="export" type="button" class="primary">Export this case as JSON</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="more" aria-labelledby="more-h">
+        <h2 id="more-h">Details</h2>
+        <details>
+          <summary>What the case bench does</summary>
+          <p>It reads the saved predictions of the sealed run, one row per method and one cell per repeat, for each of the 42 pointy images. Filled cells mean the method said pointy in that repeat. The export holds the case, the two compared methods, their counts, the claim ids and the sha256 of the data file; website/tools/check_export.py checks it against the built data.</p>
+        </details>
+        <details>
+          <summary>Methods</summary>
+          <p>Images are cropped as in the released loader, converted to grey and resized. HOG features, linear SVM with class weights and C chosen by inner cross-validation on F. MT: K-means over the HOG of training positives, one gaze template and one SVM per cluster, OR of the cluster predictions. CE: MT with the mask set to the whole image. RE: a random template per cluster with as many cells as the gaze template. Seeds and splits were fixed and sealed before the run.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <p>Absolute F values are not comparable to the paper's table, which pools a test set we do not have. Features are HOG only. Only 2 images separate MT from CE, so the run cannot tell the mask from the vote. The validator does not check feature extraction, templates or SVM fitting. Face attributes were not studied: the face images show real people.</p>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <ul id="evidence-list" class="evidence-list"></ul>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: <a href="https://people.cs.pitt.edu/~nineil/gaze_proj/murrugarra_llerena_kovashka_wacv2017.pdf">Learning Attributes from Human Gaze, open PDF</a>.</li>
+            <li>Gaze data: <a href="https://people.cs.pitt.edu/~nineil/gaze_proj/data/shoes_faces_data.zip">shoes and faces archive</a>. No license is stated, so raw files and images are not redistributed here.</li>
+            <li>No model-generated or scraped text is shown on this page.</li>
+            <li>Design review used the Unslop signs list by Damir Sokolovsky (CC BY 4.0).</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Learning Attributes from Human Gaze; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

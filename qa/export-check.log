@@ -1,0 +1,4 @@
+$ python3 website/tools/check_export.py "qa/exports/gaze-templates-case-womens_high_heels_385.json"
+exit 0
+export check PASS
+

@@ -1,0 +1,9 @@
+{
+ "slug": "gaze-template-ensemble-check",
+ "institution": "University of Pittsburgh",
+ "area": "computer vision: attributes learned from human gaze templates",
+ "accent": "#6c1860",
+ "type_pairing": "Optima headings / Iowan Old Style text / SF Mono figures and image ids (system stacks)",
+ "archetype": "calibration-card split: question and the paper's pointy result beside our cluster-ensemble against gaze-template result with its whole-image control and one saved case strip, then the paper half beside our half under setting-named headings, then one dot chart of pointy F per repeat, then a case bench with filter, image list, repeat strip, compare picker, step-through and export, then closed disclosures",
+ "signature": "repeat strip: four method rows of 10 cross-validation repeat cells for one shoe image, filled where the method said pointy, headed by the human majority label"
+}
