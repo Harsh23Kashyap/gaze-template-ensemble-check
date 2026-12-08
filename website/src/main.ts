@@ -83,6 +83,13 @@ function render(data: GazeData): void {
     state.filter === "pos" ? c.label === 1 : state.filter === "neg" ? c.label === 0 : state.filter === "split" ? majority(c.votes.MT) !== majority(c.votes.CE) : true);
 
   const current = () => data.cases.find((c) => c.id === state.caseId)!;
+  const selectVisibleCase = () => {
+    const list = visible();
+    if (list.length && !list.some((c) => c.id === state.caseId)) {
+      state.caseId = list[0].id;
+      state.shown = REPEATS;
+    }
+  };
 
   function drawList(): void {
     const list = visible();
@@ -108,7 +115,12 @@ function render(data: GazeData): void {
   reducedMotion.addEventListener("change", syncMotion);
   const playback = new Playback(REPEATS, 600, (i) => { state.shown = i + 1; drawCase(); }, (s) => { playstate.textContent = s; });
 
-  filterSel.addEventListener("change", () => { state.filter = filterSel.value; save(); drawList(); });
+  filterSel.addEventListener("change", () => {
+    playback.pause();
+    state.filter = filterSel.value;
+    selectVisibleCase();
+    save(); drawList(); drawCase();
+  });
   armA.addEventListener("change", () => { state.a = armA.value as Arm; save(); drawCase(); });
   armB.addEventListener("change", () => { state.b = armB.value as Arm; save(); drawCase(); });
   $("#case-list").addEventListener("click", (e) => {
@@ -131,6 +143,8 @@ function render(data: GazeData): void {
     }, data, ["C1", "C4"]);
   });
 
+  selectVisibleCase();
+  save();
   drawList();
   drawCase();
 }
